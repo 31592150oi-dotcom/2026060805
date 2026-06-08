@@ -1,0 +1,373 @@
+/* 倉鼠避障大冒險 - Google 恐龍遊戲風格 */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Courier New', monospace;
+    background-color: #ffffff;
+    color: #000000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+/* ===== 模式選擇界面 ===== */
+.mode-selector {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, #f5f5f5 0%, #e8e8e8 100%);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    animation: fadeIn 0.3s ease-out;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+.mode-selector-content {
+    background: #ffffff;
+    border: 3px solid #000000;
+    border-radius: 8px;
+    padding: 40px;
+    max-width: 500px;
+    width: 100%;
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+    text-align: center;
+    animation: slideUp 0.4s ease-out;
+}
+
+@keyframes slideUp {
+    from {
+        transform: translateY(20px);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+.mode-selector-content h2 {
+    font-size: 32px;
+    font-weight: bold;
+    color: #000000;
+    margin-bottom: 8px;
+    letter-spacing: 1px;
+}
+
+.mode-selector-content p {
+    font-size: 16px;
+    color: #666666;
+    margin-bottom: 30px;
+}
+
+.mode-buttons {
+    display: flex;
+    gap: 20px;
+    flex-direction: column;
+}
+
+.mode-btn {
+    padding: 25px;
+    border: 2px solid #000000;
+    border-radius: 6px;
+    background: #ffffff;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    text-align: center;
+    font-family: 'Courier New', monospace;
+}
+
+.mode-btn:hover {
+    background: #f0f0f0;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+}
+
+.mode-btn:active {
+    transform: translateY(0);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.mode-icon {
+    font-size: 48px;
+    margin-bottom: 12px;
+}
+
+.mode-name {
+    font-size: 20px;
+    font-weight: bold;
+    color: #000000;
+    margin-bottom: 6px;
+}
+
+.mode-desc {
+    font-size: 14px;
+    color: #666666;
+}
+
+/* ===== 遊戲容器 ===== */
+.container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+    max-width: 900px;
+    width: 100%;
+}
+
+.header {
+    text-align: center;
+    width: 100%;
+}
+
+.header h1 {
+    font-size: 36px;
+    font-weight: bold;
+    color: #000000;
+    margin: 0 0 8px 0;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.control-mode {
+    font-size: 14px;
+    color: #666666;
+    font-family: 'Courier New', monospace;
+    margin-top: 4px;
+}
+
+.game-wrapper {
+    position: relative;
+    width: 100%;
+    max-width: 800px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+#gameCanvas {
+    display: block;
+    width: 100%;
+    max-width: 800px;
+    height: auto;
+    aspect-ratio: 800 / 400;
+    border: 2px solid #000000;
+    background: #ffffff;
+    image-rendering: pixelated;
+    image-rendering: crisp-edges;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.footer {
+    width: 100%;
+    max-width: 800px;
+    text-align: center;
+    min-height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.instructions {
+    font-size: 16px;
+    color: #000000;
+    padding: 12px 20px;
+    background: #f0f0f0;
+    border: 1px solid #cccccc;
+    border-radius: 2px;
+    font-family: 'Courier New', monospace;
+    width: 100%;
+}
+
+.game-over {
+    text-align: center;
+    padding: 25px 40px;
+    background: #f0f0f0;
+    border: 2px solid #000000;
+    border-radius: 2px;
+    animation: slideIn 0.3s ease-out;
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.game-over h2 {
+    font-size: 32px;
+    color: #000000;
+    margin: 0 0 10px 0;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.game-over p {
+    font-size: 18px;
+    color: #000000;
+    margin: 8px 0;
+    font-family: 'Courier New', monospace;
+}
+
+.game-over button {
+    margin-top: 12px;
+    padding: 10px 24px;
+    font-size: 16px;
+    font-weight: bold;
+    color: #ffffff;
+    background: #000000;
+    border: 2px solid #000000;
+    border-radius: 2px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    font-family: 'Courier New', monospace;
+}
+
+.game-over button:hover {
+    background: #333333;
+    border-color: #333333;
+}
+
+.game-over button:active {
+    transform: scale(0.98);
+}
+
+/* ===== 控制按鈕 ===== */
+.controls {
+    width: 100%;
+    max-width: 800px;
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.restart-btn,
+.change-mode-btn {
+    padding: 12px 24px;
+    font-size: 14px;
+    font-weight: bold;
+    color: #ffffff;
+    background: #000000;
+    border: 2px solid #000000;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    font-family: 'Courier New', monospace;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.restart-btn:hover,
+.change-mode-btn:hover {
+    background: #333333;
+    border-color: #333333;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+.restart-btn:active,
+.change-mode-btn:active {
+    transform: translateY(0);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+/* ===== 響應式設計 ===== */
+@media (max-width: 768px) {
+    .mode-selector-content {
+        padding: 30px 20px;
+    }
+
+    .mode-selector-content h2 {
+        font-size: 24px;
+    }
+
+    .mode-selector-content p {
+        font-size: 14px;
+    }
+
+    .mode-btn {
+        padding: 20px;
+    }
+
+    .mode-icon {
+        font-size: 40px;
+    }
+
+    .mode-name {
+        font-size: 18px;
+    }
+
+    .mode-desc {
+        font-size: 12px;
+    }
+
+    .header h1 {
+        font-size: 24px;
+    }
+
+    .instructions {
+        font-size: 14px;
+    }
+
+    .game-over h2 {
+        font-size: 24px;
+    }
+
+    .game-over p {
+        font-size: 16px;
+    }
+
+    .game-over button {
+        padding: 8px 16px;
+        font-size: 14px;
+    }
+
+    .restart-btn,
+    .change-mode-btn {
+        padding: 10px 16px;
+        font-size: 12px;
+    }
+
+    .controls {
+        gap: 8px;
+    }
+}
+
+@media (max-width: 480px) {
+    .mode-buttons {
+        gap: 15px;
+    }
+
+    .restart-btn,
+    .change-mode-btn {
+        flex: 1;
+        min-width: 120px;
+    }
+}

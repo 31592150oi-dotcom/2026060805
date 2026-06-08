@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>倉鼠避障大冒險 - 手勢偵測版</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- MediaPipe Hands -->
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/drawing_utils/drawing_utils.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js"></script>
+</head>
+<body>
+    <!-- 模式選擇界面 -->
+    <div id="modeSelector" class="mode-selector">
+        <div class="mode-selector-content">
+            <h2>選擇遊戲模式</h2>
+            <p>選擇您想要的控制方式</p>
+            
+            <div class="mode-buttons">
+                <button id="gestureBtn" class="mode-btn gesture-btn">
+                    <div class="mode-icon">🎥</div>
+                    <div class="mode-name">手勢控制</div>
+                    <div class="mode-desc">使用攝影機進行手勢識別</div>
+                </button>
+                
+                <button id="keyboardBtn" class="mode-btn keyboard-btn">
+                    <div class="mode-icon">⌨️</div>
+                    <div class="mode-name">鍵盤控制</div>
+                    <div class="mode-desc">使用鍵盤進行遊戲</div>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 遊戲界面 -->
+    <div id="gameContainer" class="container" style="display: none;">
+        <div class="header">
+            <h1>倉鼠避障大冒險</h1>
+            <div class="control-mode" id="controlMode">⌨️ 鍵盤模式</div>
+        </div>
+
+        <div class="game-wrapper">
+            <video id="video" style="display: none;" width="320" height="240"></video>
+            <canvas id="gameCanvas" width="800" height="400"></canvas>
+        </div>
+
+        <div class="footer">
+            <div class="instructions" id="instructions">
+                Space/W 跳躍 | S 蹲下
+            </div>
+        </div>
+
+        <div class="controls">
+            <button id="restartBtn" class="restart-btn">🔄 重新開始</button>
+            <button id="changeModeBtn" class="change-mode-btn">🔀 切換模式</button>
+        </div>
+    </div>
+
+    <script src="sketch.js"></script>
+</body>
+</html>
